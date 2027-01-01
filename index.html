@@ -1553,6 +1553,10 @@
     return list;
   }
 
+  function itemUnitPrice(it, service) {
+    return it.price + (service === 'furniture' ? 10000 : 0);
+  }
+
   function calc(state) {
     var svc = SERVICES[state.service] || SERVICES.packing;
     var isFurniture = state.service === 'furniture';
@@ -1578,7 +1582,7 @@
     ITEMS.forEach(function (it) {
       var qty = parseInt(state.counts && state.counts[it.id], 10) || 0;
       if (qty <= 0) return;
-      var amt = qty * it.price;
+      var amt = qty * itemUnitPrice(it, state.service);
       itemSum += amt;
       itemCount += qty;
       lines.push({ label: it.name + (qty > 1 ? ' ' + qty + it.unit : ''), amount: amt });
@@ -1881,6 +1885,8 @@
       var qty = state.counts[it.id] || 0;
       var row = itemSections.querySelector('.item-row[data-item="' + it.id + '"]');
       if (!row) return;
+      var pr = row.querySelector('.item-price');
+      if (pr) pr.textContent = (it.unit === '통' ? '통당 ' : '개당 ') + formatWon(itemUnitPrice(it, state.service));
       row.classList.toggle('is-on', qty > 0);
       var val = row.querySelector('.step-val');
       if (val) val.textContent = String(qty);
