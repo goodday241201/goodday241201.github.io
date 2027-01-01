@@ -1429,7 +1429,7 @@
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
   var MIN_AREA = 5, MAX_AREA = 60;
   var MIN_PEOPLE = 1, MAX_PEOPLE = 6;
-  var BOX_STEP = 5, MIN_BOXES = 10, MAX_BOXES = 400;
+  var BOX_STEP = 5, MIN_BOXES = 5, MAX_BOXES = 400;
   var MAX_ITEM_QTY = 9;
   var MAX_EXTRAS = 8;
   var BASE_BOXES = 10;
@@ -1511,8 +1511,8 @@
   function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
 
   function autoBoxes(area, people) {
-    if (area <= 10) return clamp(5 + people * 10, MIN_BOXES, MAX_BOXES);
-    var raw = area * 2 + people * 10;
+    if (area <= 10) return clamp(5 + people * 10 - 10, MIN_BOXES, MAX_BOXES);
+    var raw = area * 2 + people * 10 - 10;
     if (people === 1 && area >= 30) raw -= 10;
     var rounded = Math.round(raw / 10) * 10;
     return clamp(rounded, MIN_BOXES, MAX_BOXES);
