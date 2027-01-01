@@ -1208,9 +1208,23 @@
 
           <div class="field-label" id="fromLabel">출발 지역</div>
           <div class="chip-row" id="fromGroup" role="group" aria-labelledby="fromLabel"></div>
+          <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:8px;">
+            <input class="input" id="fromFloor" type="number" min="1" max="99" inputmode="numeric" placeholder="출발 층수 (예: 3)" aria-label="출발 층수">
+            <div class="seg2" id="fromElevGroup" role="group" aria-label="출발 엘리베이터 여부">
+              <button type="button" class="opt-btn" data-elev="yes" aria-pressed="true">엘베 있음</button>
+              <button type="button" class="opt-btn" data-elev="no" aria-pressed="false">엘베 없음</button>
+            </div>
+          </div>
 
           <div class="field-label" id="toLabel">도착 지역</div>
           <div class="chip-row" id="toGroup" role="group" aria-labelledby="toLabel"></div>
+          <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:8px;">
+            <input class="input" id="toFloor" type="number" min="1" max="99" inputmode="numeric" placeholder="도착 층수 (예: 5)" aria-label="도착 층수">
+            <div class="seg2" id="toElevGroup" role="group" aria-label="도착 엘리베이터 여부">
+              <button type="button" class="opt-btn" data-elev="yes" aria-pressed="true">엘베 있음</button>
+              <button type="button" class="opt-btn" data-elev="no" aria-pressed="false">엘베 없음</button>
+            </div>
+          </div>
         </section>
 
         <!-- 2. 이사 형태 -->
@@ -1624,7 +1638,9 @@
     out.push('');
     if (s.name && String(s.name).trim()) out.push('성함: ' + String(s.name).trim());
     out.push('이사 일시: ' + formatDateKo(s.date) + ' ' + timeLabel);
-    out.push('이동: ' + s.from + ' → ' + s.to);
+    var fromInfo = (s.fromFloor ? s.fromFloor + '층, ' : '') + (s.fromElev === 'no' ? '엘베X' : '엘베O');
+    var toInfo = (s.toFloor ? s.toFloor + '층, ' : '') + (s.toElev === 'no' ? '엘베X' : '엘베O');
+    out.push('이동: ' + s.from + '(' + fromInfo + ') → ' + s.to + '(' + toInfo + ')');
     out.push('이사 형태: ' + svc.label);
     if (s.service === 'furniture') {
       out.push('규모: 가구·가전 단품 이전 (박스 없음)');
@@ -1673,7 +1689,11 @@
     date: todayStr(),
     time: 'am',
     from: '부산',
+    fromFloor: '',
+    fromElev: 'yes',
     to: '부산',
+    toFloor: '',
+    toElev: 'yes',
     service: 'packing',
     area: 24,
     people: 3,
@@ -1691,7 +1711,11 @@
       if ((v = lsGet('gdq_date')) && parseDateStr(v)) state.date = v;
       if ((v = lsGet('gdq_time')) && (v === 'am' || v === 'pm')) state.time = v;
       if ((v = lsGet('gdq_from')) && REGIONS.indexOf(v) >= 0) state.from = v;
+      if ((v = lsGet('gdq_from_floor')) !== null) state.fromFloor = String(v).replace(/[^0-9]/g, '').slice(0, 2);
+      if ((v = lsGet('gdq_from_elev')) && (v === 'yes' || v === 'no')) state.fromElev = v;
       if ((v = lsGet('gdq_to')) && REGIONS.indexOf(v) >= 0) state.to = v;
+      if ((v = lsGet('gdq_to_floor')) !== null) state.toFloor = String(v).replace(/[^0-9]/g, '').slice(0, 2);
+      if ((v = lsGet('gdq_to_elev')) && (v === 'yes' || v === 'no')) state.toElev = v;
       if ((v = lsGet('gdq_service')) && SERVICES[v]) state.service = v;
       if ((v = parseInt(lsGet('gdq_area'), 10)) && v >= MIN_AREA && v <= MAX_AREA) state.area = v;
       if ((v = parseInt(lsGet('gdq_people'), 10)) && v >= MIN_PEOPLE && v <= MAX_PEOPLE) state.people = v;
@@ -1722,6 +1746,8 @@
   function $(id) { return document.getElementById(id); }
 
   var fromGroup = $('fromGroup'), toGroup = $('toGroup'), timeGroup = $('timeGroup'),
+      fromFloor = $('fromFloor'), fromElevGroup = $('fromElevGroup'),
+      toFloor = $('toFloor'), toElevGroup = $('toElevGroup'),
       serviceGroup = $('serviceGroup'), presetGroup = $('presetGroup');
   var nameInput = $('nameInput'), dateInput = $('dateInput'), dateStatus = $('dateStatus');
   var sizePanel = $('sizePanel'), furniturePanel = $('furniturePanel');
@@ -1954,6 +1980,10 @@
     syncPressed(timeGroup, 'data-time', state.time);
     syncPressed(fromGroup, 'data-region', state.from);
     syncPressed(toGroup, 'data-region', state.to);
+    if (fromElevGroup) syncPressed(fromElevGroup, 'data-elev', state.fromElev);
+    if (toElevGroup) syncPressed(toElevGroup, 'data-elev', state.toElev);
+    if (fromFloor && fromFloor.value !== state.fromFloor) fromFloor.value = state.fromFloor;
+    if (toFloor && toFloor.value !== state.toFloor) toFloor.value = state.toFloor;
     syncPressed(serviceGroup, 'data-service', state.service);
     syncPresets();
 
@@ -2105,6 +2135,30 @@
     }
     bindRegions(fromGroup, 'from');
     bindRegions(toGroup, 'to');
+
+    function bindElev(container, key, lsKey) {
+      if (!container) return;
+      container.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('button[data-elev]') : null;
+        if (!b) return;
+        state[key] = b.getAttribute('data-elev');
+        lsSet(lsKey, state[key]);
+        renderAll();
+      });
+    }
+    bindElev(fromElevGroup, 'fromElev', 'gdq_from_elev');
+    bindElev(toElevGroup, 'toElev', 'gdq_to_elev');
+
+    function bindFloor(input, key, lsKey) {
+      if (!input) return;
+      input.addEventListener('input', function () {
+        state[key] = String(input.value || '').replace(/[^0-9]/g, '').slice(0, 2);
+        lsSet(lsKey, state[key]);
+        renderReceipt(calc(state));
+      });
+    }
+    bindFloor(fromFloor, 'fromFloor', 'gdq_from_floor');
+    bindFloor(toFloor, 'toFloor', 'gdq_to_floor');
 
     serviceGroup.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button[data-service]') : null;
