@@ -1496,6 +1496,7 @@
   function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
 
   function autoBoxes(area, people) {
+    if (area <= 10) return clamp(5 + people * 10, MIN_BOXES, MAX_BOXES);
     var raw = area * 2 + people * 10;
     var rounded = Math.round(raw / 10) * 10;
     return clamp(rounded, MIN_BOXES, MAX_BOXES);
