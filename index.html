@@ -1208,8 +1208,11 @@
 
           <div class="field-label" id="fromLabel">출발 지역</div>
           <div class="chip-row" id="fromGroup" role="group" aria-labelledby="fromLabel"></div>
-          <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:8px;">
-            <input class="input" id="fromFloor" type="number" min="1" max="99" inputmode="numeric" placeholder="출발 층수 (예: 3)" aria-label="출발 층수">
+          <div style="display:grid;grid-template-columns:1fr auto 1.35fr;gap:8px;margin-top:8px;align-items:center;">
+            <input class="input" id="fromFloor" type="number" min="1" max="99" inputmode="numeric" placeholder="층수 (예: 3)" aria-label="출발 층수">
+            <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;color:#2E74C4;padding-left:2px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="12" y1="7" x2="12" y2="21"/><path d="M8 10l-1.5 2h3L8 10z"/><path d="M16 14l-1.5-2h3L16 14z"/></svg>
+            </span>
             <div class="seg2" id="fromElevGroup" role="group" aria-label="출발 엘리베이터 여부">
               <button type="button" class="opt-btn" data-elev="yes" aria-pressed="true">엘베 있음</button>
               <button type="button" class="opt-btn" data-elev="no" aria-pressed="false">엘베 없음</button>
@@ -1218,8 +1221,11 @@
 
           <div class="field-label" id="toLabel">도착 지역</div>
           <div class="chip-row" id="toGroup" role="group" aria-labelledby="toLabel"></div>
-          <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:8px;">
-            <input class="input" id="toFloor" type="number" min="1" max="99" inputmode="numeric" placeholder="도착 층수 (예: 5)" aria-label="도착 층수">
+          <div style="display:grid;grid-template-columns:1fr auto 1.35fr;gap:8px;margin-top:8px;align-items:center;">
+            <input class="input" id="toFloor" type="number" min="1" max="99" inputmode="numeric" placeholder="층수 (예: 5)" aria-label="도착 층수">
+            <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;color:#2E74C4;padding-left:2px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="12" y1="7" x2="12" y2="21"/><path d="M8 10l-1.5 2h3L8 10z"/><path d="M16 14l-1.5-2h3L16 14z"/></svg>
+            </span>
             <div class="seg2" id="toElevGroup" role="group" aria-label="도착 엘리베이터 여부">
               <button type="button" class="opt-btn" data-elev="yes" aria-pressed="true">엘베 있음</button>
               <button type="button" class="opt-btn" data-elev="no" aria-pressed="false">엘베 없음</button>
