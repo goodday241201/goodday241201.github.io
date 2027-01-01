@@ -2110,7 +2110,7 @@
         state.counts = {};
         ITEMS.forEach(function (it) { lsSet('gdq_item_' + it.id, '0'); });
         state.extras = [];
-        saveExtras();
+        lsSet('gdq_extras', JSON.stringify(state.extras));
         renderExtras();
       }
       lsSet('gdq_service', state.service);
