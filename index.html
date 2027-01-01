@@ -1621,28 +1621,34 @@
     var svc = SERVICES[s.service] || SERVICES.packing;
     var timeLabel = s.time === 'am' ? '오전' : '오후';
     out.push('[좋은날 이사 가견적 문의]');
-    if (s.name && String(s.name).trim()) out.push('- 성함: ' + String(s.name).trim());
-    out.push('- 이사 일시: ' + formatDateKo(s.date) + ' ' + timeLabel);
-    out.push('- 이동: ' + s.from + ' → ' + s.to);
-    out.push('- 이사 형태: ' + svc.label);
+    out.push('');
+    if (s.name && String(s.name).trim()) out.push('성함: ' + String(s.name).trim());
+    out.push('이사 일시: ' + formatDateKo(s.date) + ' ' + timeLabel);
+    out.push('이동: ' + s.from + ' → ' + s.to);
+    out.push('이사 형태: ' + svc.label);
     if (s.service === 'furniture') {
-      out.push('- 규모: 가구·가전 단품 이전 (박스 없음)');
+      out.push('규모: 가구·가전 단품 이전 (박스 없음)');
     } else {
-      out.push('- 규모: ' + s.area + '평 · ' + s.people + '명 거주 · 약 ' + s.boxes + '박스');
+      out.push('규모: ' + s.area + '평 · ' + s.people + '명 거주 · 약 ' + s.boxes + '박스');
     }
-    var names = [];
-    ITEMS.forEach(function (it) {
-      var q = parseInt(s.counts && s.counts[it.id], 10) || 0;
-      if (q > 0) names.push(it.name + ' ' + q + it.unit);
-    });
-    out.push('- 큰 가구·가전: ' + (names.length ? names.join(', ') : '없음'));
-    var ex = countExtras(s);
-    if (ex.length) {
-      out.push('- 기타 품목: ' + ex.map(function (e) { return e.name + ' ' + e.qty + '개'; }).join(', ') + ' (금액 상담 후 안내)');
+    out.push('');
+    if (r.lines && r.lines.length) {
+      r.lines.forEach(function (ln) {
+        if (ln.amount === null || typeof ln.amount === 'undefined') {
+          out.push(ln.label + ' / ' + (ln.note || '상담 후 안내'));
+        } else {
+          out.push(ln.label + ' / ' + formatWon(ln.amount));
+        }
+      });
+    } else {
+      out.push('선택 품목 없음');
     }
-    out.push('- 예상 가견적: ' + formatWon(r.total) + ' (' + formatComma(r.total) + ')');
-    out.push('- 예상 차량·작업 인원: 1톤 ' + r.trucks + '대 · ' + r.crew + '인');
-    out.push('※ 이 금액은 가견적이며 사진 상세견적 후 확정됩니다. 사다리차·거리비는 별도 안내드립니다.');
+    out.push('');
+    out.push('총 가견적: ' + formatWon(r.total) + ' (' + formatComma(r.total) + ')');
+    out.push('예상 차량·인원: 1톤 ' + r.trucks + '대 · ' + r.crew + '인');
+    out.push('');
+    out.push('※ 이 금액은 가견적이며 사진 상세견적 후 확정됩니다.');
+    out.push('※ 사다리차·거리비는 별도 안내드립니다.');
     return out.join('\n');
   }
 
