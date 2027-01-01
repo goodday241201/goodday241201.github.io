@@ -2106,6 +2106,13 @@
       if (!SERVICES[v] || v === state.service) return;
       state.service = v;
       clearPreset();
+      if (v === 'furniture') {
+        state.counts = {};
+        ITEMS.forEach(function (it) { lsSet('gdq_item_' + it.id, '0'); });
+        state.extras = [];
+        saveExtras();
+        renderExtras();
+      }
       lsSet('gdq_service', state.service);
       renderAll();
     });
