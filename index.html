@@ -1208,23 +1208,23 @@
 
           <div class="field-label" id="fromLabel">출발 지역</div>
           <div class="chip-row" id="fromGroup" role="group" aria-labelledby="fromLabel"></div>
-          <div style="display:grid;grid-template-columns:auto 1fr 1.35fr;gap:8px;margin-top:8px;align-items:center;">
+          <div style="display:grid;grid-template-columns:auto 84px 1fr;gap:8px;margin-top:8px;align-items:center;">
             <span aria-hidden="true" style="font-size:22px;line-height:1;display:inline-flex;align-items:center;">🛗</span>
-            <input class="input" id="fromFloor" type="number" min="1" max="99" inputmode="numeric" placeholder="층수 (예: 3)" aria-label="출발 층수">
+            <input class="input" id="fromFloor" type="number" min="1" max="99" inputmode="numeric" placeholder="층수" aria-label="출발 층수" style="padding:0 10px;text-align:center;">
             <div class="seg2" id="fromElevGroup" role="group" aria-label="출발 엘리베이터 여부">
-              <button type="button" class="opt-btn" data-elev="yes" aria-pressed="true">엘베 있음</button>
-              <button type="button" class="opt-btn" data-elev="no" aria-pressed="false">엘베 없음</button>
+              <button type="button" class="opt-btn" data-elev="yes" aria-pressed="true" style="white-space:nowrap;font-size:13.5px;padding:0 8px;">엘베 있음</button>
+              <button type="button" class="opt-btn" data-elev="no" aria-pressed="false" style="white-space:nowrap;font-size:13.5px;padding:0 8px;">엘베 없음</button>
             </div>
           </div>
 
           <div class="field-label" id="toLabel">도착 지역</div>
           <div class="chip-row" id="toGroup" role="group" aria-labelledby="toLabel"></div>
-          <div style="display:grid;grid-template-columns:auto 1fr 1.35fr;gap:8px;margin-top:8px;align-items:center;">
+          <div style="display:grid;grid-template-columns:auto 84px 1fr;gap:8px;margin-top:8px;align-items:center;">
             <span aria-hidden="true" style="font-size:22px;line-height:1;display:inline-flex;align-items:center;">🛗</span>
-            <input class="input" id="toFloor" type="number" min="1" max="99" inputmode="numeric" placeholder="층수 (예: 5)" aria-label="도착 층수">
+            <input class="input" id="toFloor" type="number" min="1" max="99" inputmode="numeric" placeholder="층수" aria-label="도착 층수" style="padding:0 10px;text-align:center;">
             <div class="seg2" id="toElevGroup" role="group" aria-label="도착 엘리베이터 여부">
-              <button type="button" class="opt-btn" data-elev="yes" aria-pressed="true">엘베 있음</button>
-              <button type="button" class="opt-btn" data-elev="no" aria-pressed="false">엘베 없음</button>
+              <button type="button" class="opt-btn" data-elev="yes" aria-pressed="true" style="white-space:nowrap;font-size:13.5px;padding:0 8px;">엘베 있음</button>
+              <button type="button" class="opt-btn" data-elev="no" aria-pressed="false" style="white-space:nowrap;font-size:13.5px;padding:0 8px;">엘베 없음</button>
             </div>
           </div>
         </section>
