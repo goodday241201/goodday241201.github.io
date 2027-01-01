@@ -1595,11 +1595,11 @@
 
     total += itemSum;
 
-    // 차량·인원: 1톤 1대에 박스 약 50개 기준 + 28만원당 1인(단, 48만원 미만은 1인 유지, 차량 = 인원 − 1)
+    // 차량·인원: 28만원 기준 + 18만원 초과 시 +1인 (46·74·102·130만원…), 46만원 미만은 1인 유지
     var workload = boxes + itemSum / 10000; // 박스 환산(큰 품목 금액 1만원 = 1박스 상당)
     var loadTrucks = Math.ceil(workload / 50);
-    var priceCrew = Math.round(total / 280000);
-    var crew = total < 480000 ? 1 : Math.max(1, priceCrew, loadTrucks + 1);
+    var priceCrew = 1 + Math.max(0, Math.floor((total - 180000) / 280000));
+    var crew = total < 460000 ? 1 : Math.max(1, priceCrew, loadTrucks + 1);
     var trucks = Math.max(1, crew - 1);
 
     return {
