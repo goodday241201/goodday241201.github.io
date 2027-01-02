@@ -961,7 +961,7 @@
     line-height: 1.65;
     color: var(--ink-sub);
   }
-  .shot-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .shot-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 760px; margin: 0 auto; }
   .shot-card {
     display: flex;
     flex-direction: column;
@@ -1029,7 +1029,6 @@
   @media (min-width: 620px) {
     .photo-guide { margin-top: 24px; padding: 26px 24px 22px; }
     .photo-guide-head h3 { font-size: 21px; }
-    .shot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   }
 
   /* ---------- Moving boxes (운용박스 안내) ---------- */
@@ -1396,23 +1395,14 @@
         </article>
       </div>
 
-      <!-- 사진견적 촬영 도면 -->
+      <!-- 사진견적 촬영 위치 예시 (기본도면) -->
       <div class="photo-guide" id="photo-guide" aria-labelledby="photoGuideTitle">
         <div class="photo-guide-head">
           <span class="photo-guide-eyebrow">PHOTO GUIDE</span>
-          <h3 id="photoGuideTitle">사진견적 촬영 도면</h3>
-          <p>표준화각으로 사각 없이 나눠 찍어 주세요. 도면을 누르면 크게 확대해서 번호 위치를 확인할 수 있어요.</p>
+          <h3 id="photoGuideTitle">사진견적 촬영 위치 예시</h3>
+          <p>12평 초과 아파트·투룸 이상은 기본도면의 1~17번 위치에서 표준화각으로 사각 없이 나눠 찍어 주세요. 도면을 누르면 크게 확대해서 번호 위치를 확인할 수 있어요.</p>
         </div>
         <div class="shot-grid">
-          <button type="button" class="shot-card" data-zoom-src="assets/floorplan-studio.webp" data-zoom-title="원룸 도면 · 12평 이하" data-zoom-alt="원룸 도면 (12평 이하) 촬영 위치 안내 — 현관·주방·욕실 등 1~4번" data-zoom-caption="원룸 도면 (12평 이하) · 1~4번 위치에서 표준화각으로 사각 없이 나눠 찍어 주세요." aria-label="원룸 도면 12평 이하 크게 확대해서 보기">
-            <span class="shot-frame">
-              <img src="assets/floorplan-studio.webp" alt="원룸 도면 (12평 이하) 촬영 위치 안내 — 현관·주방·욕실 등 1~4번" width="1200" height="907" loading="lazy" decoding="async">
-            </span>
-            <span class="shot-meta">
-              <span class="shot-name">원룸 도면 <em>12평 이하</em></span>
-              <span class="shot-hint">눌러서 크게 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span>
-            </span>
-          </button>
           <button type="button" class="shot-card" data-zoom-src="assets/floorplan-basic.webp" data-zoom-title="기본도면 · 12평 초과" data-zoom-alt="기본도면 (12평 초과 · 아파트·투룸 이상) 촬영 위치 안내 — 1~17번" data-zoom-caption="기본도면 (12평 초과 · 아파트·투룸 이상) · 1~17번 위치에서 표준화각으로 사각 없이 나눠 찍어 주세요." aria-label="기본도면 12평 초과 크게 확대해서 보기">
             <span class="shot-frame">
               <img src="assets/floorplan-basic.webp" alt="기본도면 (12평 초과 · 아파트·투룸 이상) 촬영 위치 안내 — 1~17번" width="1200" height="1126" loading="lazy" decoding="async">
@@ -1676,7 +1666,7 @@
       });
     }
 
-    // 이미지 확대 보기 (촬영 도면 · 운용박스 안내)
+    // 이미지 확대 보기 (촬영 위치 예시 · 운용박스 안내)
     var lb = document.getElementById('lightbox');
     if (lb) {
       var lbImg = document.getElementById('lbImg');
