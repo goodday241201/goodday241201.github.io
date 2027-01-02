@@ -1635,7 +1635,7 @@
   <div class="lb-top">
     <p class="lb-title" id="lbTitle"></p>
     <div class="lb-tools">
-      <button type="button" class="lb-btn" id="lbZoom" aria-pressed="false">
+      <button type="button" class="lb-btn" id="lbZoom" aria-pressed="false" aria-label="확대해서 보기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg>
         <span class="lb-zoom-label">확대해서 보기</span>
       </button>
@@ -1679,6 +1679,7 @@
       var setZoom = function (on) {
         lb.classList.toggle('is-zoomed', on);
         lbZoom.setAttribute('aria-pressed', on ? 'true' : 'false');
+        lbZoom.setAttribute('aria-label', on ? '화면에 맞추기' : '확대해서 보기');
         lbZoomLabel.textContent = on ? '화면에 맞추기' : '확대해서 보기';
         if (!on) lbStage.scrollTo(0, 0);
       };
