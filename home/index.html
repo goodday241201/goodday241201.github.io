@@ -1058,28 +1058,26 @@
     overflow: hidden;
     box-shadow: var(--shadow-sm);
     font: inherit;
+    text-align: left;
     cursor: zoom-in;
     transition: border-color 0.14s ease, box-shadow 0.14s ease;
   }
   .box-figure:hover { border-color: var(--blue); box-shadow: 0 14px 30px rgba(27, 46, 75, 0.14); }
   .box-figure img { display: block; width: 100%; height: auto; }
-  .zoom-badge {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    display: inline-flex;
+  .box-hint {
+    display: flex;
     align-items: center;
+    justify-content: center;
     gap: 4px;
-    padding: 6px 10px;
-    border-radius: 999px;
-    background: rgba(19, 34, 60, 0.84);
-    color: #FFFFFF;
-    font-size: 11.5px;
+    padding: 9px 12px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--blue-deep);
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: -0.01em;
-    white-space: nowrap;
   }
-  .zoom-badge svg { width: 13px; height: 13px; }
+  .box-hint svg { width: 13px; height: 13px; }
   .box-specs { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .box-spec {
     position: relative;
@@ -1430,7 +1428,7 @@
       <div class="box-panel">
         <button type="button" class="box-figure" data-zoom-src="assets/moving-box-guide.webp" data-zoom-title="운용박스 안내 · 7호 · 5호 · 3호·바구니" data-zoom-alt="좋은날 이사박스 안내 — 7호 의류·이불·소형 부피짐 류, 5호 기본, 3호 및 바구니" data-zoom-caption="7호 의류·이불·소형 부피짐 류 700×450×500mm · 5호 기본 600×400×450mm · 3호 및 바구니 340×250×210mm (3호)" aria-label="운용박스 안내 이미지 크게 확대해서 보기">
           <img src="assets/moving-box-guide.webp" alt="좋은날 이사박스 안내 — 7호 의류·이불·소형 부피짐 류 가로 700×세로 450×높이 500mm, 5호 기본 600×400×450mm, 3호 및 바구니 식기·책·화장품 등 340×250×210mm (3호)" width="1200" height="1478" loading="lazy" decoding="async">
-          <span class="zoom-badge">눌러서 크게 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span>
+          <span class="box-hint">눌러서 크게 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span>
         </button>
         <div class="box-specs">
           <article class="box-spec box-spec-7">
