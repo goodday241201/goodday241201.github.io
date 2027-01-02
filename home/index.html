@@ -1119,12 +1119,13 @@
   .box-dims strong { color: var(--navy); font-weight: 800; }
   @media (min-width: 760px) {
     .box-panel {
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: 28px;
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 560px;
+      margin: 0 auto;
       padding: 24px;
-      align-items: center;
+      justify-items: center;
     }
-    .box-figure { max-width: 420px; }
+    .box-figure { max-width: 480px; width: 100%; }
     .box-specs { gap: 12px; }
     .box-spec { padding: 16px 18px 16px 22px; }
     .box-size { font-size: 20px; }
@@ -1430,29 +1431,6 @@
           <img src="assets/moving-box-guide.webp" alt="좋은날 이사박스 안내 — 7호 의류·이불·소형 부피짐 류 가로 700×세로 450×높이 500mm, 5호 기본 600×400×450mm, 3호 및 바구니 식기·책·화장품 등 340×250×210mm (3호)" width="1200" height="1478" loading="lazy" decoding="async">
           <span class="box-hint">눌러서 크게 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span>
         </button>
-        <div class="box-specs">
-          <article class="box-spec box-spec-7">
-            <div class="box-spec-head">
-              <span class="box-size">7호</span>
-              <span class="box-use">의류, 이불, 소형 부피짐 류</span>
-            </div>
-            <p class="box-dims">가로 <strong>700</strong> × 세로 <strong>450</strong> × 높이 <strong>500</strong>mm</p>
-          </article>
-          <article class="box-spec box-spec-5">
-            <div class="box-spec-head">
-              <span class="box-size">5호</span>
-              <span class="box-use">기본</span>
-            </div>
-            <p class="box-dims">가로 <strong>600</strong> × 세로 <strong>400</strong> × 높이 <strong>450</strong>mm</p>
-          </article>
-          <article class="box-spec box-spec-3">
-            <div class="box-spec-head">
-              <span class="box-size">3호 및 바구니</span>
-              <span class="box-use">식기, 책, 화장품 등</span>
-            </div>
-            <p class="box-dims">가로 <strong>340</strong> × 세로 <strong>250</strong> × 높이 <strong>210</strong>mm (3호)</p>
-          </article>
-        </div>
       </div>
     </div>
   </section>
