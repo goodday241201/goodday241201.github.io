@@ -923,6 +923,312 @@
     .site-footer { padding-bottom: 40px; }
     html { scroll-padding-top: 86px; }
   }
+
+  /* ---------- Photo guide (사진견적 촬영 도면) ---------- */
+  .photo-guide {
+    margin-top: 20px;
+    padding: 20px 16px 16px;
+    background:
+      radial-gradient(420px 220px at 100% 0%, rgba(46, 116, 196, 0.10), transparent 66%),
+      radial-gradient(360px 200px at 0% 100%, rgba(227, 182, 91, 0.16), transparent 64%),
+      var(--surface-soft);
+    border: 1px solid #D5E3F5;
+    border-radius: var(--radius);
+  }
+  .photo-guide-head { text-align: center; max-width: 560px; margin: 0 auto 16px; }
+  .photo-guide-eyebrow {
+    display: inline-block;
+    margin: 0 0 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  .photo-guide-head h3 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--navy);
+  }
+  .photo-guide-head p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-sub);
+  }
+  .shot-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .shot-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: 10px 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: zoom-in;
+    transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .shot-card:hover { border-color: var(--blue); box-shadow: 0 12px 26px rgba(27, 46, 75, 0.12); }
+  .shot-card:active { transform: scale(0.99); }
+  .shot-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F4F8FD;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .shot-frame img { display: block; width: 100%; height: auto; }
+  .shot-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin-top: 10px;
+    padding: 0 2px;
+  }
+  .shot-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--navy);
+  }
+  .shot-name em {
+    font-style: normal;
+    margin-left: 4px;
+    padding: 2px 7px;
+    border-radius: 7px;
+    background: var(--blue-soft);
+    color: var(--blue-deep);
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .shot-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--blue-deep);
+    white-space: nowrap;
+  }
+  .shot-hint svg { width: 13px; height: 13px; }
+  @media (min-width: 620px) {
+    .photo-guide { margin-top: 24px; padding: 26px 24px 22px; }
+    .photo-guide-head h3 { font-size: 21px; }
+    .shot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  }
+
+  /* ---------- Moving boxes (운용박스 안내) ---------- */
+  .box-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px;
+    background:
+      radial-gradient(460px 240px at 0% 0%, rgba(227, 182, 91, 0.18), transparent 66%),
+      radial-gradient(520px 280px at 100% 100%, rgba(46, 116, 196, 0.12), transparent 66%),
+      linear-gradient(165deg, #FFFFFF 0%, #FBF7EE 52%, #F3F8FE 100%);
+    border: 1px solid var(--line-warm);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+  }
+  .box-figure {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    font: inherit;
+    cursor: zoom-in;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .box-figure:hover { border-color: var(--blue); box-shadow: 0 14px 30px rgba(27, 46, 75, 0.14); }
+  .box-figure img { display: block; width: 100%; height: auto; }
+  .zoom-badge {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(19, 34, 60, 0.84);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .zoom-badge svg { width: 13px; height: 13px; }
+  .box-specs { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .box-spec {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px 14px 20px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .box-spec::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--blue);
+  }
+  .box-spec-7::before { background: var(--navy); }
+  .box-spec-5::before { background: var(--blue); }
+  .box-spec-3::before { background: var(--gold); }
+  .box-spec-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+  .box-size {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--blue-deep);
+  }
+  .box-spec-7 .box-size { color: var(--navy); }
+  .box-spec-3 .box-size { color: var(--gold-deep); }
+  .box-use { font-size: 14px; font-weight: 800; letter-spacing: -0.015em; color: var(--navy); }
+  .box-dims {
+    margin: 5px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-sub);
+  }
+  .box-dims strong { color: var(--navy); font-weight: 800; }
+  @media (min-width: 760px) {
+    .box-panel {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 28px;
+      padding: 24px;
+      align-items: center;
+    }
+    .box-figure { max-width: 420px; }
+    .box-specs { gap: 12px; }
+    .box-spec { padding: 16px 18px 16px 22px; }
+    .box-size { font-size: 20px; }
+  }
+
+  /* ---------- Lightbox (이미지 확대 보기) ---------- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    background: rgba(15, 27, 46, 0.9);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #FFFFFF;
+  }
+  .lb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  }
+  .lb-title {
+    margin: 0;
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .lb-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .lb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+  }
+  .lb-btn:hover { background: rgba(255, 255, 255, 0.22); }
+  .lb-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .lb-close { padding: 8px 11px; }
+  .lb-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    padding: 2px 14px 10px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .lb-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 170px);
+    max-height: calc(100dvh - 170px);
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+    cursor: zoom-in;
+  }
+  .lightbox.is-zoomed .lb-stage { align-items: flex-start; justify-content: flex-start; }
+  .lightbox.is-zoomed .lb-img {
+    max-width: none;
+    max-height: none;
+    width: 1100px;
+    margin: 0 auto;
+    cursor: zoom-out;
+  }
+  .lb-caption {
+    margin: 0;
+    padding: 8px 16px calc(14px + env(safe-area-inset-bottom));
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #CBD9EC;
+  }
+  @media (max-width: 520px) {
+    .lb-zoom-label { display: none; }
+    .lb-btn { padding: 8px 10px; }
+  }
+  @media (min-width: 760px) {
+    .lb-top { padding: 14px 22px 10px; }
+    .lb-title { font-size: 17px; }
+    .lb-img { max-height: calc(100vh - 180px); max-height: calc(100dvh - 180px); }
+  }
 </style>
 </head>
 <body>
@@ -1089,7 +1395,77 @@
           </ul>
         </article>
       </div>
+
+      <!-- 사진견적 촬영 도면 -->
+      <div class="photo-guide" id="photo-guide" aria-labelledby="photoGuideTitle">
+        <div class="photo-guide-head">
+          <span class="photo-guide-eyebrow">PHOTO GUIDE</span>
+          <h3 id="photoGuideTitle">사진견적 촬영 도면</h3>
+          <p>표준화각으로 사각 없이 나눠 찍어 주세요. 도면을 누르면 크게 확대해서 번호 위치를 확인할 수 있어요.</p>
+        </div>
+        <div class="shot-grid">
+          <button type="button" class="shot-card" data-zoom-src="assets/floorplan-studio.webp" data-zoom-title="원룸 도면 · 12평 이하" data-zoom-alt="원룸 도면 (12평 이하) 촬영 위치 안내 — 현관·주방·욕실 등 1~4번" data-zoom-caption="원룸 도면 (12평 이하) · 1~4번 위치에서 표준화각으로 사각 없이 나눠 찍어 주세요." aria-label="원룸 도면 12평 이하 크게 확대해서 보기">
+            <span class="shot-frame">
+              <img src="assets/floorplan-studio.webp" alt="원룸 도면 (12평 이하) 촬영 위치 안내 — 현관·주방·욕실 등 1~4번" width="1200" height="907" loading="lazy" decoding="async">
+            </span>
+            <span class="shot-meta">
+              <span class="shot-name">원룸 도면 <em>12평 이하</em></span>
+              <span class="shot-hint">눌러서 크게 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span>
+            </span>
+          </button>
+          <button type="button" class="shot-card" data-zoom-src="assets/floorplan-basic.webp" data-zoom-title="기본도면 · 12평 초과" data-zoom-alt="기본도면 (12평 초과 · 아파트·투룸 이상) 촬영 위치 안내 — 1~17번" data-zoom-caption="기본도면 (12평 초과 · 아파트·투룸 이상) · 1~17번 위치에서 표준화각으로 사각 없이 나눠 찍어 주세요." aria-label="기본도면 12평 초과 크게 확대해서 보기">
+            <span class="shot-frame">
+              <img src="assets/floorplan-basic.webp" alt="기본도면 (12평 초과 · 아파트·투룸 이상) 촬영 위치 안내 — 1~17번" width="1200" height="1126" loading="lazy" decoding="async">
+            </span>
+            <span class="shot-meta">
+              <span class="shot-name">기본도면 <em>12평 초과</em></span>
+              <span class="shot-hint">눌러서 크게 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
       <p class="svc-note">※ 사다리차·거리비·생활짐 양에 따라 상세견적 후 확정됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 운용박스 안내 -->
+  <section class="section" id="boxes" aria-labelledby="boxesTitle">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="section-eyebrow">BOX GUIDE</p>
+        <h2 class="section-title" id="boxesTitle">운용박스 안내</h2>
+        <p class="section-desc">좋은날이 작업에 사용하는 이사박스 규격입니다. 7호 · 5호 · 3호·바구니 세 가지로 나뉩니다.</p>
+      </div>
+      <div class="box-panel">
+        <button type="button" class="box-figure" data-zoom-src="assets/moving-box-guide.webp" data-zoom-title="운용박스 안내 · 7호 · 5호 · 3호·바구니" data-zoom-alt="좋은날 이사박스 안내 — 7호 의류·이불·소형 부피짐 류, 5호 기본, 3호 및 바구니" data-zoom-caption="7호 의류·이불·소형 부피짐 류 700×450×500mm · 5호 기본 600×400×450mm · 3호 및 바구니 340×250×210mm (3호)" aria-label="운용박스 안내 이미지 크게 확대해서 보기">
+          <img src="assets/moving-box-guide.webp" alt="좋은날 이사박스 안내 — 7호 의류·이불·소형 부피짐 류 가로 700×세로 450×높이 500mm, 5호 기본 600×400×450mm, 3호 및 바구니 식기·책·화장품 등 340×250×210mm (3호)" width="1200" height="1478" loading="lazy" decoding="async">
+          <span class="zoom-badge">눌러서 크게 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></span>
+        </button>
+        <div class="box-specs">
+          <article class="box-spec box-spec-7">
+            <div class="box-spec-head">
+              <span class="box-size">7호</span>
+              <span class="box-use">의류, 이불, 소형 부피짐 류</span>
+            </div>
+            <p class="box-dims">가로 <strong>700</strong> × 세로 <strong>450</strong> × 높이 <strong>500</strong>mm</p>
+          </article>
+          <article class="box-spec box-spec-5">
+            <div class="box-spec-head">
+              <span class="box-size">5호</span>
+              <span class="box-use">기본</span>
+            </div>
+            <p class="box-dims">가로 <strong>600</strong> × 세로 <strong>400</strong> × 높이 <strong>450</strong>mm</p>
+          </article>
+          <article class="box-spec box-spec-3">
+            <div class="box-spec-head">
+              <span class="box-size">3호 및 바구니</span>
+              <span class="box-use">식기, 책, 화장품 등</span>
+            </div>
+            <p class="box-dims">가로 <strong>340</strong> × 세로 <strong>250</strong> × 높이 <strong>210</strong>mm (3호)</p>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1266,6 +1642,26 @@
   </a>
 </nav>
 
+<!-- 이미지 확대 보기 (라이트박스) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-top">
+    <p class="lb-title" id="lbTitle"></p>
+    <div class="lb-tools">
+      <button type="button" class="lb-btn" id="lbZoom" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg>
+        <span class="lb-zoom-label">확대해서 보기</span>
+      </button>
+      <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="확대 이미지 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <img class="lb-img" id="lbImg" alt="">
+  </div>
+  <p class="lb-caption" id="lbCaption"></p>
+</div>
+
 <script>
   (function () {
     'use strict';
@@ -1276,6 +1672,66 @@
         if (!this.open) return;
         for (var j = 0; j < items.length; j++) {
           if (items[j] !== this) items[j].open = false;
+        }
+      });
+    }
+
+    // 이미지 확대 보기 (촬영 도면 · 운용박스 안내)
+    var lb = document.getElementById('lightbox');
+    if (lb) {
+      var lbImg = document.getElementById('lbImg');
+      var lbTitle = document.getElementById('lbTitle');
+      var lbCaption = document.getElementById('lbCaption');
+      var lbStage = document.getElementById('lbStage');
+      var lbZoom = document.getElementById('lbZoom');
+      var lbZoomLabel = lbZoom.querySelector('.lb-zoom-label');
+      var lbClose = document.getElementById('lbClose');
+      var lastFocus = null;
+
+      var setZoom = function (on) {
+        lb.classList.toggle('is-zoomed', on);
+        lbZoom.setAttribute('aria-pressed', on ? 'true' : 'false');
+        lbZoomLabel.textContent = on ? '화면에 맞추기' : '확대해서 보기';
+        if (!on) lbStage.scrollTo(0, 0);
+      };
+      var closeLightbox = function () {
+        if (lb.hidden) return;
+        lb.hidden = true;
+        document.body.style.overflow = '';
+        setZoom(false);
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      };
+      var openLightbox = function (trigger) {
+        lastFocus = trigger;
+        lbImg.src = trigger.getAttribute('data-zoom-src');
+        lbImg.alt = trigger.getAttribute('data-zoom-alt') || '';
+        lbTitle.textContent = trigger.getAttribute('data-zoom-title') || '';
+        lbCaption.textContent = trigger.getAttribute('data-zoom-caption') || '';
+        lbStage.scrollTo(0, 0);
+        setZoom(false);
+        lb.hidden = false;
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      };
+
+      var triggers = document.querySelectorAll('[data-zoom-src]');
+      for (var k = 0; k < triggers.length; k++) {
+        triggers[k].addEventListener('click', function () { openLightbox(this); });
+      }
+      lbClose.addEventListener('click', closeLightbox);
+      lbZoom.addEventListener('click', function () { setZoom(!lb.classList.contains('is-zoomed')); });
+      lbImg.addEventListener('click', function () { setZoom(!lb.classList.contains('is-zoomed')); });
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb || e.target === lbStage) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape' || e.key === 'Esc') { closeLightbox(); return; }
+        if (e.key === 'Tab') {
+          var list = [lbZoom, lbClose];
+          var idx = list.indexOf(document.activeElement);
+          if (e.shiftKey && idx <= 0) { e.preventDefault(); list[list.length - 1].focus(); }
+          else if (!e.shiftKey && idx === list.length - 1) { e.preventDefault(); list[0].focus(); }
         }
       });
     }
