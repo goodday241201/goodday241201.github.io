@@ -1225,6 +1225,125 @@
     .lb-title { font-size: 17px; }
     .lb-img { max-height: calc(100vh - 180px); max-height: calc(100dvh - 180px); }
   }
+
+  /* ---------- Reviews ---------- */
+  .reviews-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 14px 0 0;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: var(--gold-soft-bg);
+    border: 1px solid #EDD9AC;
+    color: var(--navy);
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .reviews-badge .badge-star {
+    color: var(--gold-deep);
+    font-size: 15px;
+    line-height: 1;
+  }
+  .review-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .review-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 18px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line-warm);
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+  }
+  .review-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .review-stars {
+    color: var(--gold);
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .review-score {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .review-kind {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue-deep);
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .review-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.72;
+    color: var(--ink);
+  }
+  .review-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-warm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .review-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .review-source {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-sub);
+  }
+  .review-note {
+    margin: 26px auto 0;
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-sub);
+  }
+  .review-actions {
+    margin: 16px auto 0;
+    max-width: 520px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 560px) {
+    .review-actions { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 680px) {
+    .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .review-card { padding: 22px 20px 20px; }
+  }
+  @media (min-width: 1040px) {
+    .review-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -1238,6 +1357,7 @@
     <nav class="header-nav" aria-label="주요 메뉴">
       <a class="nav-cta" href="https://goodday241201.github.io/">10초 가견적</a>
       <a href="#services">서비스 안내</a>
+      <a href="#reviews">후기</a>
       <a href="#contact">상담하기</a>
     </nav>
   </div>
@@ -1535,6 +1655,103 @@
             <p>작업 중일 경우 빠른 답변 드리기 어렵습니다. 확인 후 순차적으로 답변드리겠습니다.</p>
           </div>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 고객 후기 -->
+  <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+    <div class="section-inner">
+      <div class="section-head">
+        <p class="section-eyebrow">REVIEWS</p>
+        <h2 class="section-title" id="reviewsTitle">고객님이 남긴 실제 후기</h2>
+        <p class="reviews-badge"><span class="badge-star" aria-hidden="true">★</span><span>숨고 평점 4.9 · 리뷰 196건</span></p>
+        <p class="section-desc">숨고에 공개된 좋은날 실제 후기 가운데 대표 후기를 모았습니다.</p>
+      </div>
+      <div class="review-grid">
+        <article class="review-card">
+          <div class="review-top">
+            <span class="review-stars" role="img" aria-label="별점 5.0점">★★★★★</span>
+            <span class="review-score">5.0</span>
+            <span class="review-kind">포장이사</span>
+          </div>
+          <p class="review-text">“예상 견적보다도 물량이 많이 나왔는데 묵묵히 끝까지 잘 처리해주셨습니다!! 최근에 다리가 다쳐서 서 있기가 불편했는데, 배려해주셔서 운반 순서를 앉아서 쉬기 편하게 조정해주시기까지 했습니다. 다음에 이사하게 되면 꼭 다시 연락드리겠습니다.”</p>
+          <div class="review-foot">
+            <span class="review-name">이** · 가정이사(투룸 이상)</span>
+            <span class="review-source">숨고 실제 후기</span>
+          </div>
+        </article>
+        <article class="review-card">
+          <div class="review-top">
+            <span class="review-stars" role="img" aria-label="별점 5.0점">★★★★★</span>
+            <span class="review-score">5.0</span>
+            <span class="review-kind">포장이사</span>
+          </div>
+          <p class="review-text">“처음 안내받은 금액과 거의 같고, 이사도 깔끔하게 해주셨습니다!”</p>
+          <div class="review-foot">
+            <span class="review-name">김** · 가정이사(투룸 이상)</span>
+            <span class="review-source">숨고 실제 후기</span>
+          </div>
+        </article>
+        <article class="review-card">
+          <div class="review-top">
+            <span class="review-stars" role="img" aria-label="별점 5.0점">★★★★★</span>
+            <span class="review-score">5.0</span>
+            <span class="review-kind">반포장이사</span>
+          </div>
+          <p class="review-text">“갑자기 예약했는데도 친절하시고 잘해주십니다. 가격도 합리적이라 다음에도 이용할 예정입니다!!”</p>
+          <div class="review-foot">
+            <span class="review-name">이** · 가정이사(투룸 이상)</span>
+            <span class="review-source">숨고 실제 후기</span>
+          </div>
+        </article>
+        <article class="review-card">
+          <div class="review-top">
+            <span class="review-stars" role="img" aria-label="별점 5.0점">★★★★★</span>
+            <span class="review-score">5.0</span>
+            <span class="review-kind">포장이사</span>
+          </div>
+          <p class="review-text">“복잡한 이사였는데 상담 시 반영이 잘 되고, 이사 당일에도 잘 해주셨습니다!! 힘드셨을 텐데 계속 친절하게 대해주셔서 저도 감사했네요 ㅎㅎ 융통성 넘치게 진행해주셔서 대만족입니다!!!”</p>
+          <div class="review-foot">
+            <span class="review-name">백** · 가정이사(투룸 이상)</span>
+            <span class="review-source">숨고 실제 후기</span>
+          </div>
+        </article>
+        <article class="review-card">
+          <div class="review-top">
+            <span class="review-stars" role="img" aria-label="별점 5.0점">★★★★★</span>
+            <span class="review-score">5.0</span>
+            <span class="review-kind">포장이사</span>
+          </div>
+          <p class="review-text">“사진으로 상담해 주시고, 미처 말씀 못 드린 짐의 추가금액도 매우 합리적입니다. 작업 속도가 빠르고 꼼꼼하며, 개인적인 사정으로 전날 시간 변경이 있었는데도 친절하게 응대해주시고 최대한 맞춰 주셨습니다. 주변에 이사 한다는 지인이 있으면 무조건 소개각입니다.”</p>
+          <div class="review-foot">
+            <span class="review-name">이** · 가정이사(투룸 이상)</span>
+            <span class="review-source">숨고 실제 후기</span>
+          </div>
+        </article>
+        <article class="review-card">
+          <div class="review-top">
+            <span class="review-stars" role="img" aria-label="별점 5.0점">★★★★★</span>
+            <span class="review-score">5.0</span>
+            <span class="review-kind">가구 이동·재배치</span>
+          </div>
+          <p class="review-text">“집안 내 가구 재배치 + 가구 이전 설치 도와주셨어요! 답변도 빠르시고, 하나하나 다 개별 포장으로 이동해주셔서 흠집 없이 이동 가능했습니다. 손이 빠르시고 중간중간 위치 체크도 해주셔서 금방 끝났네요. 남편이랑 둘이 하려고 하니 엄두가 안 났는데, 사장님이 다 해주시니 뒷정리만 하면 됐었네요 ㅎㅎ 다음번에 또 이용 예정입니다! 감사합니다~”</p>
+          <div class="review-foot">
+            <span class="review-name">김** · 옷장·책장·침대</span>
+            <span class="review-source">숨고 실제 후기</span>
+          </div>
+        </article>
+      </div>
+      <p class="review-note">직접 남겨 주신 후기는 확인 후 순차적으로 홈페이지에 공개됩니다.</p>
+      <div class="review-actions">
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdk79EF3MkE6UIF2EUwJAcM-FBDHo4ZLGnd8cXco8gPfiXYZQ/viewform" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l2.5 5.1 5.6.8-4.1 4 1 5.6L12 17.3 7 20l1-5.6-4.1-4 5.6-.8L12 4.5Z"/></svg>
+          후기 남기기
+        </a>
+        <a class="btn btn-outline" href="https://soomgo.com/profile/users/14005306" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          숨고 전체 리뷰 보기
+        </a>
       </div>
     </div>
   </section>
