@@ -1344,6 +1344,39 @@
   @media (min-width: 1040px) {
     .review-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   }
+  .review-card.is-extra[hidden] { display: none; }
+  .review-more-wrap {
+    margin: 20px auto 0;
+    text-align: center;
+  }
+  .btn-review-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    border: 1.5px solid var(--navy);
+    background: var(--white);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, transform .15s ease;
+  }
+  .btn-review-more:hover {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .btn-review-more svg {
+    width: 16px;
+    height: 16px;
+    transition: transform .2s ease;
+  }
+  .btn-review-more[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
 </style>
 </head>
 <body>
@@ -1705,6 +1738,48 @@
             <span class="review-source">숨고 실제 후기</span>
           </div>
         </article>
+        <article class="review-card is-extra" hidden>
+          <div class="review-top">
+            <span class="review-stars" role="img" aria-label="별점 5.0점">★★★★★</span>
+            <span class="review-score">5.0</span>
+            <span class="review-kind">포장이사</span>
+          </div>
+          <p class="review-text">“복잡한 이사였는데 상담 시 반영이 잘 되고, 이사 당일에도 잘 해주셨습니다!! 힘드셨을 텐데 계속 친절하게 대해주셔서 저도 감사했네요 ㅎㅎ 융통성 넘치게 진행해주셔서 대만족입니다!!!”</p>
+          <div class="review-foot">
+            <span class="review-name">백** · 가정이사(투룸 이상)</span>
+            <span class="review-source">숨고 실제 후기</span>
+          </div>
+        </article>
+        <article class="review-card is-extra" hidden>
+          <div class="review-top">
+            <span class="review-stars" role="img" aria-label="별점 5.0점">★★★★★</span>
+            <span class="review-score">5.0</span>
+            <span class="review-kind">포장이사</span>
+          </div>
+          <p class="review-text">“사진으로 상담해 주시고, 미처 말씀 못 드린 짐의 추가금액도 매우 합리적입니다. 작업 속도가 빠르고 꼼꼼하며, 개인적인 사정으로 전날 시간 변경이 있었는데도 친절하게 응대해주시고 최대한 맞춰 주셨습니다. 주변에 이사 한다는 지인이 있으면 무조건 소개각입니다.”</p>
+          <div class="review-foot">
+            <span class="review-name">이** · 가정이사(투룸 이상)</span>
+            <span class="review-source">숨고 실제 후기</span>
+          </div>
+        </article>
+        <article class="review-card is-extra" hidden>
+          <div class="review-top">
+            <span class="review-stars" role="img" aria-label="별점 5.0점">★★★★★</span>
+            <span class="review-score">5.0</span>
+            <span class="review-kind">가구 이동·재배치</span>
+          </div>
+          <p class="review-text">“집안 내 가구 재배치 + 가구 이전 설치 도와주셨어요! 답변도 빠르시고, 하나하나 다 개별 포장으로 이동해주셔서 흠집 없이 이동 가능했습니다. 손이 빠르시고 중간중간 위치 체크도 해주셔서 금방 끝났네요. 남편이랑 둘이 하려고 하니 엄두가 안 났는데, 사장님이 다 해주시니 뒷정리만 하면 됐었네요 ㅎㅎ 다음번에 또 이용 예정입니다! 감사합니다~”</p>
+          <div class="review-foot">
+            <span class="review-name">김** · 옷장·책장·침대</span>
+            <span class="review-source">숨고 실제 후기</span>
+          </div>
+        </article>
+      </div>
+      <div class="review-more-wrap">
+        <button type="button" class="btn-review-more" id="reviewMoreBtn" aria-expanded="false">
+          <span>리뷰 더보기 (3건)</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
       </div>
       <p class="review-note">직접 남겨 주신 후기는 확인 후 순차적으로 홈페이지에 공개됩니다.</p>
       <div class="review-actions">
@@ -1877,6 +1952,22 @@
           var idx = list.indexOf(document.activeElement);
           if (e.shiftKey && idx <= 0) { e.preventDefault(); list[list.length - 1].focus(); }
           else if (!e.shiftKey && idx === list.length - 1) { e.preventDefault(); list[0].focus(); }
+        }
+      });
+    }
+
+    var moreBtn = document.getElementById('reviewMoreBtn');
+    if (moreBtn) {
+      var extras = document.querySelectorAll('.review-card.is-extra');
+      var labelEl = moreBtn.querySelector('span');
+      moreBtn.addEventListener('click', function () {
+        var expanded = moreBtn.getAttribute('aria-expanded') === 'true';
+        for (var m = 0; m < extras.length; m++) {
+          extras[m].hidden = expanded;
+        }
+        moreBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        if (labelEl) {
+          labelEl.textContent = expanded ? '리뷰 더보기 (' + extras.length + '건)' : '접기';
         }
       });
     }
